@@ -5,7 +5,7 @@
 ## Acceptance Criteria
 - **AC-001:** The reader opens the page of `Guide/Image_Sizes.md` at `/guide/image_sizes`.
 - **AC-002:** The author writes a link to a page in any letter case, such as `/Guide` or `/guide` for `Guide.md`, and the link in the built site goes to `/guide`.
-- **AC-003:** The author sees an error, with the file and line, when a link leads to no page, such as `/old-page` after the page was renamed.
+- **AC-003:** The author sees an error, with the file and, when Mordoc knows it, the line, when a link leads to no page, such as `/old-page` after the page was renamed.
 - **AC-004:** The author sees an error when a link to a page has no slash at the start, such as `./my-first-page.md` or `guide`.
 - **AC-005:** The author sees the same errors in the preview as in the build, and the preview keeps running.
 
@@ -18,7 +18,7 @@ The path of a page is the names of its folders and its file, without `.md`, in l
 - The author's files keep their names: only the path of the page is lowercase.
 
 ### FR-002: Content links
-A content link is a link that starts with a slash and doesn't lead to a file in `public`, such as `/guide` or `/de/guide`. Content links are in:
+A content link is a link that starts with a slash and doesn't lead to a file in `public` or to an API page, such as `/guide` or `/de/guide`. Content links are in:
 
 - links in the text of pages, with `[text](/guide)` or the `link` tag;
 - buttons and cards in pages;
@@ -36,7 +36,7 @@ Each content link leads to a page of the site, in any language. Otherwise the au
 
 - A link to a page in another language that falls back to the page in the default language, such as `/de/guide` without `content/de/guide.md`, leads to a page.
 - A link to a file in `public` keeps its letter case and isn't a content link: `/images/Logo.png` leads to `public/images/Logo.png`.
-- A link that starts with the route prefix of an API in `config/api.yaml`, such as `/api/shop/create-payment`, stays as written and isn't checked.
+- A link that starts with the route prefix of an API in `config/api.yaml`, such as `/api/shop/create-payment`, leads to an API page, stays as written and isn't checked.
 - Links to other websites, such as `https://example.com`, e-mail addresses, such as `mailto:info@example.com`, and headings on the same page, such as `#setup`, aren't changed or checked.
 
 ### FR-005: A slash at the start
