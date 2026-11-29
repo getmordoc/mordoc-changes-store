@@ -22,8 +22,7 @@ A content link is a link that starts with a slash and doesn't lead to a file in 
 
 - links in the text of pages, with `[text](/guide)` or the `link` tag;
 - buttons and cards in pages;
-- the side and top navigation, the header and the footer;
-- the texts for the API reference.
+- the side and top navigation, the header and the footer.
 
 ### FR-003: Content links in any letter case
 Mordoc makes each content link lowercase in the built site, so the author can write it in any letter case: `/Guide` becomes `/guide`.
@@ -33,10 +32,11 @@ Mordoc makes each content link lowercase in the built site, so the author can wr
 - A slash at the end is left out: `/guide/` becomes `/guide`.
 
 ### FR-004: Content links lead to a page
-Each content link leads to a page of the site, in any language, or to a page of the API reference. Otherwise the author sees an error that names the file, the line and the link.
+Each content link leads to a page of the site, in any language. Otherwise the author sees an error that names the file, the line and the link.
 
 - A link to a page in another language that falls back to the page in the default language, such as `/de/guide` without `content/de/guide.md`, leads to a page.
 - A link to a file in `public` keeps its letter case and isn't a content link: `/images/Logo.png` leads to `public/images/Logo.png`.
+- A link that starts with the route prefix of an API in `config/api.yaml`, such as `/api/shop/create-payment`, stays as written and isn't checked.
 - Links to other websites, such as `https://example.com`, e-mail addresses, such as `mailto:info@example.com`, and headings on the same page, such as `#setup`, aren't changed or checked.
 
 ### FR-005: A slash at the start
