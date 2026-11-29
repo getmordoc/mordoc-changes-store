@@ -24,6 +24,6 @@
 
   Prepare the links in the side and top navigation, the header and the footer lines, with the same rules as in pages, change the footer lines in the translations in the same way, and do it again in the preview after one of these files is saved.
 
-- [ ] **T-006 (FR-002, FR-003, FR-004, FR-006): Test the links in the navigation, the header and the footer**
+- [x] **T-006 (FR-002, FR-003, FR-004, FR-006): Test the links in the navigation, the header and the footer**
 
   Add the unit tests of `qa.md` for the navigation and the footer, the links of AC-002 in the navigation, the header and the footer to `test/build/links/`, and those of AC-003 to `test/build/errors/` with their errors in `expected.txt`.
