@@ -32,7 +32,7 @@ Mordoc makes each content link lowercase in the built site, so the author can wr
 - A slash at the end is left out: `/guide/` becomes `/guide`.
 
 ### FR-004: Content links lead to a page
-Each content link leads to a page of the site, in any language. Otherwise the author sees an error that names the file, the line and the link.
+Each content link leads to a page of the site, in any language. Otherwise the author sees an error that names the file, the link and, when Mordoc knows it, the line.
 
 - A link to a page in another language that falls back to the page in the default language, such as `/de/guide` without `content/de/guide.md`, leads to a page.
 - A link to a file in `public` keeps its letter case and isn't a content link: `/images/Logo.png` leads to `public/images/Logo.png`.
@@ -64,6 +64,7 @@ The same site gives the same paths and errors on macOS, Linux and Windows.
 ## Risks
 - Pages with capital letters in their path get a new URL, such as `/guide` instead of `/Guide`. Bookmarks and links on other websites to the old URL lead nowhere. The release notes for 2.2.0 say that Mordoc now validates file names and URL paths strictly, and that every page gets a lowercase URL.
 - Authors can't build an existing site after this minor update until they fix links that lead to no page or have no slash at the start. The release notes say this.
+- The preview doesn't watch `public`. A link to a file that the author adds to `public` while the preview runs stays an error until the preview runs everything again, such as after a page is added, or is restarted.
 
 ## Open Issues
 - None
