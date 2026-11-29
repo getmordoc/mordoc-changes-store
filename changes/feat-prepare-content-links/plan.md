@@ -5,9 +5,9 @@
 
 ## Approach
 - Built in `mordoc`.
+- `src/core/public-files.ts` (new) has `findPublicFiles(projectRoot)`: the path of every file in `public`, also hidden files, in its own letter case.
+- `LinkTargets` in `src/types/content.ts`: the paths of all pages, also the fallback pages, the paths of the files in `public`, such as `/images/Logo.png`, and the route prefixes of the APIs in each language. It is plain data, so it can be part of `MordocData`.
 - `src/core/content/content-links.ts` (new) has:
-  - `LinkTargets`: the paths of all pages, also the fallback pages, the paths of the files in `public`, such as `/images/Logo.png`, and the route prefixes of the APIs. It is plain data, so it can be part of `MordocData`.
-  - `findPublicFiles(projectRoot)`: the path of every file in `public`, in its own letter case.
   - `prepareContentLink(link, targets)`: gives the link as the built site uses it, or a problem. It changes nothing.
   - `prepareContentLinks(data, targets)`: prepares the links in the navigation, the header, the footer and the footer lines in the translations, in place, and gives the problems.
 - `runStages` in `src/core/pipeline.ts` makes the `LinkTargets` after `loadContent`, keeps them in `MordocData.linkTargets`, passes them to `transformContent`, and adds the problems of `prepareContentLinks` to the report. It loads the API registry before the pages are transformed, to get the route prefixes.

@@ -12,7 +12,7 @@
 
   Add the site `test/build/links/` with the pages of AC-001 in `qa.md`, and test that the build gives their folders and sitemap entries in lowercase, and the language of the `pt-br` page.
 
-- [ ] **T-003 (FR-002, FR-003, FR-004, FR-005, FR-006): Prepare the links in pages**
+- [x] **T-003 (FR-002, FR-003, FR-004, FR-005, FR-006): Prepare the links in pages**
 
   Find the files in `public` and the route prefixes of the APIs, and prepare each link in a page, a `link` tag, a `button` and a `card`: give an error for a link without a slash at the start or to no page, and make the other content links lowercase, also in a page saved in the preview.
 
