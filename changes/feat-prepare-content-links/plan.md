@@ -9,7 +9,7 @@
 - `LinkTargets` in `src/types/content.ts`: the paths of all pages, also the fallback pages, the paths of the files in `public`, such as `/images/Logo.png`, and the route prefixes of the APIs in each language. It is plain data, so it can be part of `MordocData`.
 - `src/core/content/content-links.ts` (new) has:
   - `prepareContentLink(link, targets)`: gives the link as the built site uses it, or a problem. It changes nothing.
-  - `prepareContentLinks(data, targets)`: prepares the links in the navigation, the header, the footer and the footer lines in the translations, in place, and gives the problems.
+  - `prepareContentLinks(config, targets, projectRoot)`: prepares the links in the navigation, the header, the footer and the footer lines in the translations, in place, and gives the problems, with their file below `projectRoot`.
 - `runStages` in `src/core/pipeline.ts` makes the `LinkTargets` after `loadContent`, keeps them in `MordocData.linkTargets`, passes them to `transformContent`, and adds the problems of `prepareContentLinks` to the report. It loads the API registry before the pages are transformed, to get the route prefixes.
 - **FR-001:**
   - `buildEntry` in `src/core/content/loader.ts` makes the route path and the segments lowercase, also the language: `content/pt-BR/Guide.md` gets `/pt-br/guide`. The fallback entries get the language in lowercase too.
@@ -33,7 +33,7 @@
     - No page: `The link '/old-page' leads to no page.`
     - No slash: `The link 'guide' must start with a slash, such as '/guide', or with 'https://' when it leads to another website.`
   - `reparsePage` gets the `LinkTargets` from `MordocData`, so a page saved in the preview is checked against the same pages.
-  - The targeted update of the preview in `src/cli/vite/plugin.ts` calls `prepareContentLinks` after it loads the navigation, the header, the footer or the translations, and prints its problems.
+  - The targeted update of the preview in `src/cli/vite/plugin.ts` loads the navigation, the header, the footer and the translations together after one of them is saved, calls `prepareContentLinks`, and prints its problems. On a site with an API, a saved translation file reruns the whole pipeline, as a saved navigation file already does, because the navigation needs the API stage.
 
 ## Decisions
 - **D-001:** One function, `prepareContentLink`, prepares every link, because a link in a page and a link in the navigation then follow the same rules. Rejected: one check for pages and another for the configuration.

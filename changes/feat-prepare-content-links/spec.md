@@ -64,6 +64,7 @@ The same site gives the same paths and errors on macOS, Linux and Windows.
 ## Risks
 - Pages with capital letters in their path get a new URL, such as `/guide` instead of `/Guide`. Bookmarks and links on other websites to the old URL lead nowhere. The release notes for 2.2.0 say that Mordoc now validates file names and URL paths strictly, and that every page gets a lowercase URL.
 - Authors can't build an existing site after this minor update until they fix links that lead to no page or have no slash at the start. The release notes say this.
+- Until the API ticket, links in the texts for the API reference aren't changed or checked, while the pages already get their path in lowercase. A link such as `/Guide` in such a text leads nowhere, without an error. The API ticket is built before 2.2.0.
 - The preview doesn't watch `public`. A link to a file that the author adds to `public` while the preview runs stays an error until the preview runs everything again, such as after a page is added, or is restarted.
 
 ## Open Issues
