@@ -16,7 +16,7 @@
 
   Find the files in `public` and the route prefixes of the APIs, and prepare each link in a page, a `link` tag, a `button` and a `card`: give an error for a link without a slash at the start or to no page, and make the other content links lowercase, also in a page saved in the preview.
 
-- [ ] **T-004 (FR-002, FR-003, FR-004, FR-005, FR-006): Test the links in pages**
+- [x] **T-004 (FR-002, FR-003, FR-004, FR-005, FR-006): Test the links in pages**
 
   Add the unit tests of `qa.md` for one link, the page links of AC-002 to `test/build/links/`, and the page links of AC-003 and AC-004 to `test/build/errors/` with their errors in `expected.txt`.
 
