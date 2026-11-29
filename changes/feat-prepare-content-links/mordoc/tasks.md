@@ -4,7 +4,7 @@
 **QA plan:** [qa.md](./qa.md)
 
 ## Tasks
-- [ ] **T-001 (FR-001): Make the page paths lowercase**
+- [x] **T-001 (FR-001): Make the page paths lowercase**
 
   Give every page, also a fallback page, its path in lowercase, with the language in lowercase too, and let the app find the language in a lowercase path.
 
