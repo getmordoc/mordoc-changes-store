@@ -8,7 +8,7 @@
 
   Give every page, also a fallback page, its path in lowercase, with the language in lowercase too, and let the app find the language in a lowercase path.
 
-- [ ] **T-002 (FR-001): Test the lowercase page paths**
+- [x] **T-002 (FR-001): Test the lowercase page paths**
 
   Add the site `test/build/links/` with the pages of AC-001 in `qa.md`, and test that the build gives their folders and sitemap entries in lowercase, and the language of the `pt-br` page.
 
