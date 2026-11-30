@@ -16,7 +16,7 @@
   - `Sidenav.module.css` has `--sidenav-group-label-fg` as `--sidenav-fg` at 70%, so the category titles follow the color of the pages in both modes, and the divider above the top navigation in the mobile menu has `--color-border`.
   - `Sidenav.module.css` has a rule that gives a top-level page link 24px padding on the left when the top-level list has a category next to it.
 - **FR-004:**
-  - `src/app/components/code-block/CodeBlock.module.css` has `--cb-bg` `#eeeeee` and the new setting `--cb-code-bg` `#fafafa`, and in dark mode `#121212` and `#1e1e1e`.
+  - `src/app/components/code-block/CodeBlock.module.css` has `--cb-bg` `#f5f5f5` and the new setting `--cb-code-bg` `#fafafa`, and in dark mode `#121212` and `#1e1e1e`.
   - The code of a code block, with or without a language, has `--cb-code-bg` as its background, a size of `0.8125rem` and a line height of `1.46`.
   - `CodeBlock.module.css` has the new setting `--cb-hover-bg`, `rgba(0, 0, 0, 0.06)` and in dark mode `rgba(255, 255, 255, 0.08)`, as the background of the copy button on hover.
 - **FR-005:**

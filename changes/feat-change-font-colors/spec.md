@@ -32,7 +32,7 @@ The side navigation shows its pages and category titles in regular weight, and t
 - A side navigation with only pages and no categories looks as it does today.
 
 ### FR-004: Code blocks
-A code block has a title bar of `#eeeeee` above code on `#fafafa`, and in dark mode a title bar of `#121212` above code on `#1e1e1e`.
+A code block has a title bar of `#f5f5f5` above code on `#fafafa`, and in dark mode a title bar of `#121212` above code on `#1e1e1e`.
 
 - A code block without a language has the same background as the code in other code blocks.
 - The code is 13px at the browser's default font size, and grows with the font size the reader sets in their browser.
