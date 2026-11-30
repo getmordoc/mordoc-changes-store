@@ -17,4 +17,4 @@
 - **AC-005:** By hand: in the preview of a site without its own hero color, such as `mordoc-docs`, the hero is `#f5f5f5` in light mode and `#1e1e1e` in dark mode.
 - **AC-006:** By hand: with a slow network in the browser's developer tools, the placeholder of a loading page shows grey bars with a moving band in light and dark mode.
 - **AC-007:** On the home page, the hero has the color of the example's own style file, `#f1f2f0`, and in dark mode `#24282b`.
-- **AC-009:** On the code page, the code is 13px at the default font size and its font family is `Menlo, Consolas, monospace`. By hand: in Chrome and Safari on macOS, the code is shown in Menlo, not Courier.
+- **AC-009:** On the code page, the code is 13px at the default font size and its font family is `"Menlo", "Consolas", monospace`. By hand: in Chrome and Safari on macOS, the code is shown in Menlo, not Courier.

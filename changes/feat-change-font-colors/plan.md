@@ -13,6 +13,7 @@
   - `Callout.module.css`, `Diagram.module.css`, `LanguagePicker.module.css`, `SearchBar.module.css`, `ThemeToggle.module.css`, `Endpoint.module.css` and `FieldTree.module.css` have the Material Design color for each of their colors that is within a barely visible difference of one.
 - **FR-003:**
   - `src/app/layout/sidenav/Sidenav.module.css` has `--sidenav-font-weight` 400, and the Material Design colors for `--sidenav-fg`, `--sidenav-fg-muted` and `--sidenav-hover-bg`.
+  - `Sidenav.module.css` has `--sidenav-group-label-fg` as `--sidenav-fg` at 70%, so the category titles follow the color of the pages in both modes, and the divider above the top navigation in the mobile menu has `--color-border`.
   - `Sidenav.module.css` has a rule that gives a top-level page link 24px padding on the left when the top-level list has a category next to it.
 - **FR-004:**
   - `src/app/components/code-block/CodeBlock.module.css` has `--cb-bg` `#eeeeee` and the new setting `--cb-code-bg` `#fafafa`, and in dark mode `#121212` and `#1e1e1e`.
@@ -29,7 +30,7 @@
 - **FR-009:**
   - `mordoc-docs` has no `config/styles/hero.css` and no `config/theme.css`.
 - **FR-010:**
-  - `src/app/index.css` has `--font-mono` `Menlo, Consolas, monospace`.
+  - `src/app/index.css` has `--font-mono` `"Menlo", "Consolas", monospace`.
   - The search shortcut in `SearchBar.module.css` uses `--font-mono`.
 
 ## Decisions
