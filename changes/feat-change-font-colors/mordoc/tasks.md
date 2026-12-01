@@ -18,11 +18,11 @@
 
 - [x] **T-004 (FR-003, FR-008): Change the side navigation**
 
-  Show the pages and category titles in regular weight, use the Material Design colors, and line up a top-level page next to categories with the pages inside them.
+  Show the pages and category titles in regular weight, use the Material Design colors, and line up a top-level page next to categories with the category titles.
 
 - [x] **T-005 (FR-002, FR-003): Test the side navigation**
 
-  Check the weight of a page and of the current page, the accent color of the current page, and that Overview lines up with the pages in Components.
+  Check the weight of a page and of the current page, the accent color of the current page, and that Overview lines up with the category title Components.
 
 - [x] **T-006 (FR-004, FR-005, FR-006, FR-007, FR-008, FR-010): Change the code blocks, the header, the hero and the loading placeholder**
 
@@ -32,6 +32,6 @@
 
   Check the backgrounds, the size and the font of a code block, the header and the search field, and that the example's own hero color wins over Mordoc's, in light and dark mode.
 
-- [ ] **T-008 (FR-006, FR-007, FR-010): Check the hero, the loading placeholder and the code font by hand**
+- [x] **T-008 (FR-006, FR-007, FR-010): Check the hero, the loading placeholder and the code font by hand**
 
   Check the default hero in a site without its own hero color, the loading placeholder with a slow network, and the code font in Chrome and Safari on macOS, in light and dark mode.

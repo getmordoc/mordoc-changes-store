@@ -14,7 +14,7 @@
 - **FR-003:**
   - `src/app/layout/sidenav/Sidenav.module.css` has `--sidenav-font-weight` 400, and the Material Design colors for `--sidenav-fg`, `--sidenav-fg-muted` and `--sidenav-hover-bg`.
   - `Sidenav.module.css` has `--sidenav-group-label-fg` as `--sidenav-fg` at 70%, so the category titles follow the color of the pages in both modes, and the divider above the top navigation in the mobile menu has `--color-border`.
-  - `Sidenav.module.css` has a rule that gives a top-level page link 24px padding on the left when the top-level list has a category next to it.
+  - A top-level page link keeps the padding of every row, so its text starts where the text of a category title starts.
 - **FR-004:**
   - `src/app/components/code-block/CodeBlock.module.css` has `--cb-bg` `#f5f5f5` and the new setting `--cb-code-bg` `#fafafa`, and in dark mode `#121212` and `#1e1e1e`.
   - The code of a code block, with or without a language, has `--cb-code-bg` as its background, a size of `0.8125rem` and a line height of `1.46`.
@@ -34,7 +34,7 @@
   - The search shortcut in `SearchBar.module.css` uses `--font-mono`.
 
 ## Decisions
-- **D-001:** Colors change through the values of the existing settings, because a site owner already knows those settings. A new setting or rule is added only where none exists: `--cb-code-bg`, `--cb-hover-bg`, `--skeleton-bg`, `--skeleton-highlight`, and the rule for a top-level page in the side navigation. Rejected: new settings for every changed part, as on the `feat-modern-look-and-feel` branch.
+- **D-001:** Colors change through the values of the existing settings, because a site owner already knows those settings. A new setting or rule is added only where none exists: `--cb-code-bg`, `--cb-hover-bg`, `--skeleton-bg` and `--skeleton-highlight`. Rejected: new settings for every changed part, as on the `feat-modern-look-and-feel` branch.
 - **D-002:** The loading placeholder has the settings `--skeleton-bg` and `--skeleton-highlight`, because no general color is a light grey in both modes: `--color-bg-hover` is bluish in dark mode. Rejected: the general colors, and the hover color of the side navigation, which would tie the placeholder to the side navigation.
 - **D-003:** The side navigation finds a category by its group button in CSS, because then `Sidenav.tsx` stays as it is. Rejected: a `category` class set in `Sidenav.tsx`.
 - **D-004:** The example site `examples/components` keeps its own hero color, because it shows that a site owner's color wins over Mordoc's. Rejected: removing it, which leaves AC-007 without an example.

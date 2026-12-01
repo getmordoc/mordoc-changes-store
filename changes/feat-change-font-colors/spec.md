@@ -4,7 +4,7 @@
 
 ## Acceptance Criteria
 - **AC-001:** The reader sees a page title of 34px and headings that get smaller from H2 down to H6.
-- **AC-002:** The reader sees the pages in the side navigation in regular weight, the current page in bold, and a page at the top, such as Overview, in line with the pages inside the categories.
+- **AC-002:** The reader sees the pages in the side navigation in regular weight, the current page in bold, and a page at the top, such as Overview, in line with the category titles.
 - **AC-003:** The reader sees code on a light grey background under a darker grey title bar, and on a dark background in dark mode.
 - **AC-004:** The reader sees a very light grey header with a white search field in light mode.
 - **AC-005:** The reader sees a light grey hero banner on a landing page whose site sets no hero color.
@@ -28,7 +28,7 @@ Each color that is within a barely visible difference of a Material Design color
 ### FR-003: Side navigation
 The side navigation shows its pages and category titles in regular weight, and the current page in bold. The font sizes stay, also the small category titles.
 
-- A page at the top level next to categories, such as Overview, lines up with the pages inside the categories.
+- A page at the top level next to categories, such as Overview, lines up with the category titles.
 - A side navigation with only pages and no categories looks as it does today.
 
 ### FR-004: Code blocks

@@ -10,7 +10,7 @@ As a reader, I want calmer headings and colors from a known palette, so that the
 ## What
 - Smaller headings on pages, from the page title (H1) down to H6.
 - The side navigation keeps its font sizes, also the small category titles, and shows its pages and category titles in regular weight, so the current page stands out more.
-- A page at the top of the side navigation, such as Introduction, lines up with the pages inside the categories next to it, so only the category titles stand out.
+- A page at the top of the side navigation, such as Introduction, lines up with the category titles next to it.
 - Each color that is close to a Material Design color uses that exact Material Design color, in light and dark mode, so a site looks almost the same but uses one known palette.
 - Code blocks with a light grey background under a darker grey title bar, and dark ones in dark mode, so code stands out from the text around it.
 - Code in a compact size, in the code font of the reader's system, such as Menlo on macOS, so no browser shows it in a typewriter font.
