@@ -4,7 +4,7 @@
 **QA plan:** [qa.md](./qa.md)
 
 ## Tasks
-- [ ] **T-001 (FR-001, FR-002, FR-003): Add an API reference to the components example site**
+- [x] **T-001 (FR-001, FR-002, FR-003): Add an API reference to the components example site**
 
   Give the components example site an OpenAPI spec with the operation **Create order**, with the nested fields, the `payment` variants and the `404` response that `plan.md` names, and link to it from the site's navigation. The site builds, and `/orders/create-order` shows the operation and is found by search.
 
