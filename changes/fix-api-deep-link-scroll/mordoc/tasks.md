@@ -12,7 +12,7 @@
 
   Add the browser tests of AC-001 and AC-002 in `qa.md`: links opened in a new tab, and a search result. Run them on the code before the fix, and record that each one fails.
 
-- [ ] **T-003 (FR-001, FR-002): Scroll to the field once it is visible**
+- [x] **T-003 (FR-001, FR-002): Scroll to the field once it is visible**
 
   When the address names a field, the operation page remembers it, expands its parents and selects its response tab. It scrolls to the field after the first render in which the field is visible, and then forgets it. The tests of T-002 pass.
 
