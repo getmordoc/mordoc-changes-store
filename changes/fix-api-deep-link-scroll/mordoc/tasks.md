@@ -16,7 +16,7 @@
 
   When the address names a field, the operation page remembers it, expands its parents and selects its response tab. It scrolls to the field after the first render in which the field is visible, and then forgets it. The tests of T-002 pass.
 
-- [ ] **T-004 (FR-003): Stop the pending scroll when the reader acts**
+- [x] **T-004 (FR-003): Stop the pending scroll when the reader acts**
 
   Expanding or collapsing a field, or clicking a response tab, makes the page forget the field it was going to scroll to.
 
