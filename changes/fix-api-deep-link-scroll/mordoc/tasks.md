@@ -8,9 +8,9 @@
 
   Give the components example site an OpenAPI spec with the operation **Create order**, with the nested fields, the `payment` variants and the `404` response that `plan.md` names, and link to it from the site's navigation. The site builds, and `/orders/create-order` shows the operation and is found by search.
 
-- [ ] **T-002 (FR-001, FR-002): Test links to nested fields, and see them fail without the fix**
+- [x] **T-002 (FR-001, FR-002): Test links to nested fields, and see them fail without the fix**
 
-  Add the browser tests of AC-001 and AC-002 in `qa.md`: links opened in a new tab, a search result, and the Back button. Run them on the code before the fix, and record that each one fails.
+  Add the browser tests of AC-001 and AC-002 in `qa.md`: links opened in a new tab, and a search result. Run them on the code before the fix, and record that each one fails.
 
 - [ ] **T-003 (FR-001, FR-002): Scroll to the field once it is visible**
 

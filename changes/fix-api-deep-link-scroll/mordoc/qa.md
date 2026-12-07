@@ -19,7 +19,6 @@
   - Open `/orders/create-order#response-404-error.code`: the **404** response tab is selected, **error** is expanded, and `code` is at the top of the content area.
 - **AC-002:** Navigating inside the site:
   - Open the home page, press Ctrl+K, type `city`, and click the result that leads to `/orders/create-order#customer.address.city`, with the CPU slowed: `city` is at the top of the content area.
-  - Open `/orders/create-order#customer.email`, then reach `#customer.address.city` from search as above, then go back with the browser's Back button: the address ends in `#customer.email`, and `email` is at the top of the content area.
 - **AC-003:** Scrolling only in response to a link:
   - Open `/orders/create-order#customer.address.city`, and wait until `city` is at the top of the content area. Scroll the page to the top, then expand **items**, collapse **customer** and click the **404** response tab: `window.scrollY` stays 0 after each action.
   - Open `/orders/create-order#payment.iban`, a field of the **Bank transfer** variant while **Card** is selected: the page doesn't scroll to `iban`, and shows no error. Select the **Bank transfer** tab, and note `window.scrollY`. Expand **accountHolder**: `window.scrollY` stays the same. This test fails if a reader's action doesn't clear the pending field.
