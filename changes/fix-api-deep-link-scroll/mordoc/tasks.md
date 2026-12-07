@@ -20,6 +20,6 @@
 
   Expanding or collapsing a field, or clicking a response tab, makes the page forget the field it was going to scroll to.
 
-- [ ] **T-005 (FR-003): Test that the page scrolls only in response to a link**
+- [x] **T-005 (FR-003): Test that the page scrolls only in response to a link**
 
   Add the browser tests of AC-003 in `qa.md`: no jump after the reader expands and collapses fields and switches response tabs, a field in a variant that isn't selected, and an address that names no field.
