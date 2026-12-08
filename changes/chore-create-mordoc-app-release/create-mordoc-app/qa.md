@@ -4,7 +4,6 @@
 **Tasks:** [tasks.md](./tasks.md)
 
 ## Test Strategy
-- Check the workflow files with `actionlint` before each push.
 - Before the merge, run the release's check by hand on a computer: `npm pack`, then create `my-docs` from the packed file and run `npm run build` in it, with the Node.js version in `.nvmrc`.
 - The workflows only run on GitHub, so they are tested there: the labels on the first pull request after the merge, the full release with the first new version, 1.4.0, and the stop check right after it.
 - Creating a site with `npx create-mordoc-app my-docs` keeps working as before.
