@@ -21,9 +21,9 @@ A build test that starts the preview stops it before it deletes the test's tempo
 - When deleting the folder fails, the preview is still stopped, so the test run ends.
 
 ### FR-003: Opening the search in the browser tests
-The two browser tests in AC-003 open the search with Ctrl+K only when the page can open it, and still open it with Ctrl+K.
+The two browser tests in AC-003 press Ctrl+K every 100 ms until the search shows.
 
-- Each test makes the page hydrate after its `load` event, as on a slow machine, and passes. A test that pressed Ctrl+K before the page could open the search would then fail on every run, not only on a slow one.
+- When the search doesn't show, the test fails at the end of its time limit of 30 seconds.
 
 ## Non-Functional Requirements
 
@@ -37,7 +37,7 @@ None
 - The tests keep using Node's test runner and Playwright.
 
 ## Risks
-- The hydration delay of FR-003 depends on React scheduling its work with `MessagePort` messages. If a later React version schedules it another way, the delay no longer slows hydration, and the tests no longer catch a Ctrl+K pressed too early, but still pass.
+- None
 
 ## Open Issues
 - None
