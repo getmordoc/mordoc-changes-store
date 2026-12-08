@@ -28,11 +28,11 @@
 
   Let the release workflow push `chore-bump-version-to-<next version>`, which changes only the version in `package.json`.
 
-- [ ] **T-007 (NFR-001): Limit the GitHub environment `release` to `main`**
+- [x] **T-007 (NFR-001): Limit the GitHub environment `release` to `main`**
 
   A repository admin creates the environment `release` in `getmordoc/create-mordoc-app`, with a deployment branch rule that allows only `main`.
 
-- [ ] **T-008 (NFR-001): Trust the release workflow on npm**
+- [x] **T-008 (NFR-001): Trust the release workflow on npm**
 
   After the merge, when `release.yml` is on `main`, an owner of the `create-mordoc-app` package on npmjs.com adds a trusted publisher under the package's Settings: GitHub Actions, organization `getmordoc`, repository `create-mordoc-app`, workflow `release.yml`, environment `release`, allowed actions `npm publish` on and `npm dist-tag` off. The owner adds it at most 2 days before the first release, because npm removes a trusted publisher that has not published within 2 days.
 
