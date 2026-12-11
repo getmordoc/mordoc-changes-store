@@ -24,7 +24,7 @@
   - Open the page: the play button shows.
   - Play the clip, let the button hide, then pause it by clicking the video: the play button shows, and after `runFor(3000)` it still shows.
 - **AC-004:** Keyboard focus:
-  - Play the clip, move the mouse off it so the button hides, and press Tab until the pause button has focus: the button shows. Press Enter: the clip pauses.
+  - Play the clip, move the mouse off it so the button hides, take the focus off the button, press Shift and focus the button: the button shows. After a key press, the browser shows the next focus as keyboard focus, as when the reader tabs to the button; pressing Tab until the button has focus would pass through the video embeds' frames on the same page, and take too long. Press Enter: the clip pauses.
   - Click the Play button with the mouse, and move the mouse off the clip without moving it over the button again: the button is hidden, although it has focus from the click.
 - **AC-005:** Pausing a hidden button's clip, as a tap does on a touch screen:
-  - Play the clip, and let the button hide. Click the middle of the video: the clip pauses, and the play button shows.
+  - Play the clip, and let the button hide. Click the video 20 pixels from its top left corner, away from the hidden button, which a click on the middle would hit: the clip pauses, and the play button shows.
