@@ -4,7 +4,7 @@
 
 ## Acceptance Criteria
 - **AC-001:** A contributor who runs the browser tests sees each existing test run once, in light mode.
-- **AC-002:** A contributor sees the browser tests fail when a text on a page of the components example site has the same color and background color in light and dark mode.
+- **AC-002:** A contributor sees the browser tests fail when a text on a page of the components example site has the same background color in light and dark mode.
 
 ## Functional Requirements
 
@@ -13,11 +13,12 @@ Each existing browser test runs once, in light mode. A test that checks colors c
 
 - The test that switches the theme still switches from light to dark mode and back.
 
-### FR-002: Dark mode colors
-A test opens every page of the components example site in light and in dark mode, and fails for each visible text whose color and background color are both the same in the two modes. It also checks the search with results and the mobile menu.
+### FR-002: Dark mode backgrounds
+A test opens every page of the components example site in light and in dark mode, and fails for each visible text whose background color is the same in the two modes. It also checks the search with results and the mobile menu.
 
 - The background color of a text is the color of the nearest element behind it that has one.
-- Two texts keep their colors on purpose: white on the accent color, in a primary button, and white on the color of an API operation's method, such as POST.
+- A text over a background image isn't checked, because the image is its background.
+- Two backgrounds stay the same on purpose: the accent color of a primary button, and the color of an API operation's method, such as blue for POST.
 - A failure names the page and the text, with its colors.
 
 ## Non-Functional Requirements
@@ -32,7 +33,7 @@ The browser tests take less time than before this change.
 - None
 
 ## Risks
-- A component that changes only its text color, or only its background color, in dark mode passes, even when the result is hard to read. The parked change `test-text-contrast` checks that.
+- A text with a fixed color on a background that changes passes, even when it is hard to read in dark mode. The parked change `test-text-contrast` finds it, and the idea `fix-component-colors-follow-theme` removes the fixed colors.
 
 ## Open Issues
 - None
