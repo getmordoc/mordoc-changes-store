@@ -36,6 +36,6 @@
 
   After the merge, when `release.yml` is on `main`, an owner of the `create-mordoc-app` package on npmjs.com adds a trusted publisher under the package's Settings: GitHub Actions, organization `getmordoc`, repository `create-mordoc-app`, workflow `release.yml`, environment `release`, allowed actions `npm publish` on and `npm dist-tag` off. The owner adds it at most 2 days before the first release, because npm removes a trusted publisher that has not published within 2 days.
 
-- [ ] **T-009 (FR-001 to FR-006, NFR-001): Test the first release on GitHub**
+- [x] **T-009 (FR-001 to FR-006, NFR-001): Test the first release on GitHub**
 
   After the merge, release 1.4.0 and run every check in `qa.md` that needs GitHub: the button, the package and its provenance on npm, the tag and notes, the stop on an existing version, the version branch, and the labels.
