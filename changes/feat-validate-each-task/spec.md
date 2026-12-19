@@ -8,7 +8,7 @@
 - **AC-003:** After the second review, the agent builds all tasks of a repository in order without asking for approval before each task, and stops only in the cases that the workflow lists.
 - **AC-004:** After each task, the agent runs the tests and the checks that the task names, writes their results under the task in `tasks.md`, and ticks the task off only when they pass.
 - **AC-005:** When a task has passed its tests and checks, the agent commits it on the change's branch without asking, and it doesn't push.
-- **AC-006:** The technical plan gives a high-level overview of the change, a section for each repository it touches with a summary and the order in which it is built, and the decisions that set its direction, and only the tasks hold the implementation details and the detailed technical decisions, so the user reads each of them once.
+- **AC-006:** The technical plan has a high-level overview of the change, a section for each repository with a summary and the order in which it is built, and the decisions that set the direction, while the implementation details and the detailed technical decisions are only in `tasks.md`.
 - **AC-007:** Each task is a logical step that names the acceptance criteria whose checks prove it, every acceptance criterion in `qa.md` is named by at least one task, and `tasks.md` has one section with the technical decisions of the repository.
 - **AC-008:** Before the agent asks to open the pull request, it has run every check in `qa.md` and reviewed its own work, and the pull request lists the results and any remaining findings.
 - **AC-009:** A repository that installs the new version of the workflow gets the new instructions, the new templates and a README that describes the new steps.
@@ -35,13 +35,13 @@ The technical plan is a short, high-level plan of what happens in the change, wr
 - The section of each repository has one sentence that says in what order the parts are built, and why when that matters. For example: "First the tests of the command and the build, then the browser tests, which reuse them, and last the workflows that run them on GitHub."
 - The technical plan has a section for the decisions that set the direction of the change, each with its reason. When there are none, the section says "None".
 - The technical plan can link to a system design, such as a diagram or a design document.
-- The technical plan doesn't name files, functions, settings or tests, and doesn't hold detailed technical decisions. These are in the tasks.
+- The technical plan doesn't name files, functions, settings or tests, and doesn't hold detailed technical decisions. These are in `tasks.md`.
 - How the change is proven is in `qa.md`, not in the technical plan.
 
 ### FR-004: Writing the tasks as logical steps
 A change has one or more tasks in each repository. A task is a logical step in the implementation that builds on the tasks before it and adds behavior that can be validated on its own. For example: first read and parse the content files, then check the content of each file, then report the problems in the build.
 
-- The task names what the system can do after the task, not only which files change.
+- The title of a task says what the system can do after the task, not only which files change.
 - The agent proposes the tasks when it writes `tasks.md` for a repository. The user decides on the number and the order of the tasks in the second review, and can also say beforehand how the change is split, such as into one task or into certain layers in a certain order.
 - Most changes have one to four tasks. One task for the whole change is allowed, such as for a small change. The agent splits a change into several tasks only when each task adds behavior of its own, and when that helps to validate each step, to set the order, such as a risky part first, or to follow the progress.
 - The agent doesn't split a task by file or by tool. For example, adding a workflow file and changing another workflow file are one task when together they make the tests run on GitHub.
@@ -86,7 +86,7 @@ While it builds, the agent stops and asks the user only in these cases:
 
 - A task can't be built without deviating from the technical plan.
 - A check gives a different result than `qa.md` expects.
-- A decision comes up that the technical plan doesn't make and that changes what is built, such as adding a dependency that the technical plan doesn't name.
+- A decision comes up that the technical plan and `tasks.md` don't make and that changes what is built, such as adding a dependency that they don't name.
 - A test fails, and the agent can't find the cause or can't fix it within the task.
 - An approved document contains a factual mistake that changes what the system must do.
 
@@ -96,11 +96,11 @@ A factual mistake in an approved document that doesn't change what the system mu
 When all tasks of a repository are built, the agent runs every check in `qa.md` once more and reviews its own work with the points of step 5, Review, before it asks to open the pull request.
 
 - The agent fixes a finding of its own review when the fix fits the technical plan, and validates the fix as FR-006 describes. Otherwise it stops and asks, as FR-008 describes.
-- The pull request lists the results of the tests and checks of each task, the deviations from the technical plan, the fixes of FR-008, and the findings of the agent's own review that remain.
+- The pull request lists the results of the tests and checks of each task, the deviations from the technical plan, the mistakes in documents that the agent fixed, and the findings of the agent's own review that remain.
 - The user, or preferably someone who didn't build the change, still reviews the pull request in step 5, Review.
 
 ### FR-010: Updating the description of the workflow
-The README of the workflow describes the two reviews before the code, the tasks as logical steps, the `[pause]` marker, the build without an approval before each task, the validation and the commit after each task, the cases in which the agent stops, and the check of the whole change before the pull request.
+The README of the workflow describes the three reviews, the tasks as logical steps, the `[pause]` marker, the build without an approval before each task, the validation and the commit after each task, the cases in which the agent stops, and the check of the whole change before the pull request.
 
 ## Non-Functional Requirements
 
@@ -109,7 +109,8 @@ A change whose documents were approved under the current workflow can be built w
 
 ## Boundaries
 - Asking before the agent creates a branch, pushes or opens a pull request stays as it is, because a push and a pull request are visible to others. Only the commits of FR-007 no longer need a question.
-- Step 6, Sign-off, stays as it is.
+- Step 5, Review, changes only where it refers to the technical plan and the tasks. Step 6, Sign-off, stays as it is.
+- The QA plan stays as it is: it validates the acceptance criteria. Whether the code meets the functional and non-functional requirements is judged by the reviewer in step 5.
 - The documents of changes in the store that are already approved aren't changed.
 
 ## Constraints
@@ -120,7 +121,7 @@ A change whose documents were approved under the current workflow can be built w
 - The agent builds more before the user sees the code, so a misunderstanding in the technical plan is found later, in the pull request. The validation after each task, the cases of FR-008 and the agent's own review limit this.
 - The user reviews more code at once in the pull request, because the user no longer sees each task before it is built.
 - An agent can read the cases of FR-008 too narrowly and continue when it should ask.
-- A technical plan without a list of what to build per requirement can leave out how a requirement is built. The review of FR-002 shows the technical plan and the tasks together, so the user sees both.
+- A requirement that no acceptance criterion covers is only checked by the judgement of the reviewer. The specification should express what matters most as acceptance criteria.
 
 ## Open Issues
 - None

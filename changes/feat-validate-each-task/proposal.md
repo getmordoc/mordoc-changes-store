@@ -14,8 +14,9 @@ As a maintainer who uses the changes workflow, I want to review what and why, th
 ## What
 - The user reviews what and why in one review: the proposal or problem, and the specification.
 - The user reviews how in one review: the technical plan, and the QA plan and the tasks of each repository.
-- The technical plan holds the decisions and what the repositories share, and the tasks list the concrete things to build, so the two don't repeat each other.
-- A task is a logical step in the implementation. A change can have one task or several, and each task names the acceptance criteria whose checks prove it.
+- The technical plan is a short overview for people: what happens in the whole change and in each repository, and the decisions that set the direction.
+- The tasks hold the details. A task is a logical step in the implementation, and a change can have one task or several. Each task names the acceptance criteria whose checks prove it, and `tasks.md` has one section with the technical decisions.
+- The QA plan validates the acceptance criteria. Whether the code meets the functional and non-functional requirements is judged in the review of the pull request.
 - The agent builds all tasks of a repository without an approval before each task.
 - After each task, the agent runs the tests and the checks that the task names, writes their results in `tasks.md`, and commits the task when they pass.
 - The agent stops and asks only in defined cases, such as a deviation from the plan, a check with an unexpected result or a decision that the plan doesn't make.

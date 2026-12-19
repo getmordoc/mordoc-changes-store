@@ -16,12 +16,11 @@
   - `README.md`: the diagram, the folder overview and the section "Starting a change" describe the two reviews, the short plan and the tasks.
   - The trial: a new `plan.md` and `tasks.md` for `test-template-build`, written with the new templates and rules in a temporary folder outside the store.
 
-
   Results:
   - AC-001: Passed. Step 1 asks for one review of both documents, updates the other one when an answer changes one, and starts step 2 only when both are approved. A problem is still reproduced and its cause found first. The README's diagram shows "review 1: what and why", and "Starting a change" describes the same review.
   - AC-002: Passed. Step 2 asks for one review of `plan.md`, `qa.md` and `tasks.md`, in which the user decides on the number and order of the tasks and can mark `[pause]`, and starts step 3 only when all are approved. The README shows "review 2: how" and describes it.
-  - AC-006: Passed. The plan template has "Overview", a section per repository with a summary and a sentence about the order, "Decisions" and a line for a system design, and says that files, functions, settings, tests and detailed decisions belong in the tasks. In the trial, the rewritten plan of `test-template-build` names no file, function, setting or test, its sentence about the order matches its three tasks, and all nine decisions of its old plan are in the plan (two) or in the tasks (seven).
-  - AC-007: Passed. The task template shows the requirements, the checks, `[pause]`, the things to build, the technical decisions and the results. `writing.md` has every rule of FR-004. In the trial, the new `tasks.md` of `test-template-build` has three tasks instead of seven, no task that only proves another one, and names all seven acceptance criteria. `tests/install.sh` still passes.
+  - AC-006: Passed. The plan template has "Overview", a section per repository with a summary and a sentence about the order, "Decisions" and a line for a system design, and says that files, functions, settings, tests and detailed decisions belong in the tasks. In the trial, the rewritten plan of `test-template-build` names no file, function, setting or test, its sentence about the order matches its three tasks, and all nine decisions of its old plan are in the plan (two) or in the section "Decisions" of the tasks (seven, written as ten lines).
+  - AC-007: Passed. The task template shows the title line with the checks and `[pause]`, the things to build, the results, and one section "Decisions" at the end. `writing.md` has every rule of FR-004. In the trial, the new `tasks.md` of `test-template-build` has three tasks instead of seven, no task that only proves another one, and names all seven acceptance criteria. `tests/install.sh` still passes.
 
 - [x] **T-002 · checks AC-003, AC-004, AC-005, AC-008, AC-009: Build, validate and commit each task without approvals**
 
@@ -31,17 +30,16 @@
   - `README.md`: the diagram and the section "Building a change" describe the build without approvals, the validation and the commit after each task.
   - Run `tests/install.sh`, and install into a temporary repository to compare the installed files with `install/repository/`.
 
-
   Results:
   - AC-003: Passed. Step 3 builds all tasks in order without explaining a task or asking before it, waits only after a task marked `[pause]`, allows merging and reordering tasks with an update of the sentence about the order in `plan.md`, and lists the five cases in which the agent stops. The README's section "Building a change" says the same and refers to step 3 for the cases. The phrases "each approved before it is built" and "asks for your approval before each task" are gone from the README.
   - AC-004: Passed. Step 3 runs the new and all existing tests and the checks of the task's acceptance criteria, fixes a failure that fits the task and the plan, writes each result under the task, and ticks the task off only when everything passes. It says how to choose the checks when a task names none.
   - AC-005: Passed. Step 3 commits each passed task in the repository and in the store without asking, never commits a failing task, makes a new commit for a fix to an earlier task, and doesn't push. The general rules allow these commits and still ask before a branch, a push and a pull request.
-  - AC-008: Passed. Step 4 runs every check once more, reviews the agent's own work with the points of step 5, reports, and asks before the push and the pull request, which lists the results of each task, the deviations, the fixed mistakes and the remaining findings. Step 5 still asks for a reviewer who didn't build the change, and `git diff main` shows no change in steps 5 and 6.
+  - AC-008: Passed. Step 4 runs every check once more, reviews the agent's own work with the points of step 5, reports, and asks before the push and the pull request, which lists the results of each task, the deviations, the fixed mistakes and the remaining findings. Step 5 still asks for a reviewer who didn't build the change. `git diff main` shows that step 6 is unchanged and that step 5 changes only its points "Coverage" and "Plan".
   - AC-009: Passed. `tests/install.sh` passes. After `./install.sh --repo` into a temporary repository, the installed skill and templates are identical to `install/repository/`. The README describes the three reviews, the tasks as logical steps, `[pause]`, the validation and the commit after each task, the cases in which the agent stops, and the check before the pull request.
 
   Fixed during the build: the opening line of `workflow.md` still said "Start a step only when the step before it is approved", which contradicts the build without approvals. It now names the three reviews and says that steps 2 and 3 start after an approval.
 
-  Fixed after the agent's own review in step 4: the technical decisions moved from each task into one section "Decisions" of `tasks.md`, tasks no longer name the functional requirements, and the points "Coverage" and "Plan" of step 5 match the new plan and tasks. The checks of AC-007 and AC-009 ran again and passed: the task template shows the new title line and the section "Decisions", `writing.md` and step 3 refer to that section, and `tests/install.sh` passes.
+  Fixed after the review of the user and the agent: the technical decisions moved from each task into one section "Decisions" of `tasks.md`, tasks no longer name the functional requirements, and the points "Coverage" and "Plan" of step 5 match the new plan and tasks. The checks of AC-006, AC-007 and AC-009 ran again and passed.
 
 ## Decisions
 - **T-001:** The task format is one title line, `T-001 · checks AC-001 · [pause]: <title>`, because the checks and the marker are then visible at a glance, and the user adds `[pause]` with one edit. Tasks don't name the functional requirements, because together they implement the whole specification.
