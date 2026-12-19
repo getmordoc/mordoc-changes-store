@@ -9,7 +9,7 @@
 - **AC-004:** After each task, the agent runs the tests and the checks that the task names, writes their results under the task in `tasks.md`, and ticks the task off only when they pass.
 - **AC-005:** When a task has passed its tests and checks, the agent commits it on the change's branch without asking, and it doesn't push.
 - **AC-006:** The technical plan gives a high-level overview of the change, a section for each repository it touches with a summary and the order in which it is built, and the decisions that set its direction, and only the tasks hold the implementation details and the detailed technical decisions, so the user reads each of them once.
-- **AC-007:** Each task is a logical step that names the functional requirements it builds and the acceptance criteria whose checks prove it, and every acceptance criterion in `qa.md` is named by at least one task.
+- **AC-007:** Each task is a logical step that names the acceptance criteria whose checks prove it, every acceptance criterion in `qa.md` is named by at least one task, and `tasks.md` has one section with the technical decisions of the repository.
 - **AC-008:** Before the agent asks to open the pull request, it has run every check in `qa.md` and reviewed its own work, and the pull request lists the results and any remaining findings.
 - **AC-009:** A repository that installs the new version of the workflow gets the new instructions, the new templates and a README that describes the new steps.
 
@@ -46,9 +46,9 @@ A change has one or more tasks in each repository. A task is a logical step in t
 - Most changes have one to four tasks. One task for the whole change is allowed, such as for a small change. The agent splits a change into several tasks only when each task adds behavior of its own, and when that helps to validate each step, to set the order, such as a risky part first, or to follow the progress.
 - The agent doesn't split a task by file or by tool. For example, adding a workflow file and changing another workflow file are one task when together they make the tests run on GitHub.
 - The task lists the concrete things to build, such as the files, the functions and the tests.
-- The task holds the detailed technical decisions that apply to it, each with its reason. For example: "`test/package.json` sets `"type": "module"`, because `bin/create.js` must stay CommonJS."
-- The task names the functional requirements it builds and the acceptance criteria whose checks prove it. For example: `T-002 (FR-003, FR-004) · checks AC-002`.
-- Every acceptance criterion in this repository's `qa.md` is named by at least one task.
+- `tasks.md` has one section with the detailed technical decisions of the repository, each with its reason and the task it applies to. For example: "T-001: `test/package.json` sets `"type": "module"`, because `bin/create.js` must stay CommonJS."
+- The task names the acceptance criteria whose checks prove it. For example: `T-002 · checks AC-002`.
+- Every acceptance criterion in this repository's `qa.md` is named by at least one task. Together, the tasks implement every functional requirement, non-functional requirement and acceptance criterion, without naming the requirements one by one.
 - A check that only proves that other code works, such as a run against broken input that must fail, is part of the task whose code it proves, not a task of its own.
 - A check that can only run after the branch is pushed, such as a check on the pull request or a release, is named by the last task, and its result is written when it has run.
 - The task has a place for the results of its checks.
