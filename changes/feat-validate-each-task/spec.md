@@ -93,11 +93,11 @@ While it builds, the agent stops and asks the user only in these cases:
 A factual mistake in an approved document that doesn't change what the system must do, such as a wrong list of files, is fixed by the agent and reported.
 
 ### FR-009: Checking the whole change before the pull request
-When all tasks of a repository are built, the agent runs every check in `qa.md` once more and reviews its own work with the points of step 4, Review, before it asks to open the pull request.
+When all tasks of a repository are built, the agent runs every check in `qa.md` once more and reviews its own work with the points of stage 4, Review, before it asks to open the pull request.
 
 - The agent fixes a finding of its own review when the fix fits the technical plan, and validates the fix as FR-006 describes. Otherwise it stops and asks, as FR-008 describes.
 - The pull request lists the results of the tests and checks of each task, the deviations from the technical plan, the mistakes in documents that the agent fixed, and the findings of the agent's own review that remain.
-- The user, or preferably someone who didn't build the change, still reviews the pull request in step 4, Review.
+- The user, or preferably someone who didn't build the change, still reviews the pull request in stage 4, Review.
 
 ### FR-010: Updating the description of the workflow
 The README of the workflow describes the three reviews, the tasks as logical steps, the `[pause]` marker, the build without an approval before each task, the validation and the commit after each task, the cases in which the agent stops, and the check of the whole change before the pull request.
@@ -110,7 +110,7 @@ A change whose documents were approved under the current workflow can be built w
 ## Boundaries
 - Asking before the agent creates a branch, pushes or opens a pull request stays as it is, because a push and a pull request are visible to others. Only the commits of FR-007 no longer need a question.
 - The review changes only where it refers to the technical plan and the tasks. The sign-off stays as it is. Both get a new number, because the old step 4, Test, becomes the end of the build.
-- The QA plan stays as it is: it validates the acceptance criteria. Whether the code meets the functional and non-functional requirements is judged by the reviewer in step 4, Review.
+- The QA plan stays as it is: it validates the acceptance criteria. Whether the code meets the functional and non-functional requirements is judged by the reviewer in stage 4, Review.
 - The documents of changes in the store that are already approved aren't changed.
 
 ## Constraints
