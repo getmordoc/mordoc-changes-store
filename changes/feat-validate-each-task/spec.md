@@ -76,7 +76,7 @@ After the agent has built a task, it validates the task before it starts the nex
 When a task has passed its tests and checks, the agent commits it on the change's branch in the repository, without asking the user. The user's approval of the documents of FR-002 includes the permission for these commits.
 
 - The agent never commits a task whose tests or checks fail.
-- The commit message names the logical step of the task, such as "Check the content of each file".
+- The commit message is the task's title, which names the logical step, such as "Check the content of each file".
 - The agent also commits the ticked-off task and the results of its checks in the store, on the change's branch, so that the store and the repository show the same progress.
 - A fix to the code of an earlier task is a new commit. The agent doesn't change commits that already exist.
 - The agent doesn't push. Creating the change's branch, pushing and opening the pull request still need the user's permission.

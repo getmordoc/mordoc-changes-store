@@ -13,12 +13,12 @@
   - `templates/tasks.md`: the new task format, with the checks, the `[pause]` marker, the things to build and the list for the results, and one section "Decisions" at the end.
   - `writing.md`: the section "Tasks" has the rules for tasks as logical steps, and a short rule for what belongs in the technical plan, including that its sentence about the order matches the tasks.
   - `SKILL.md`: the lines for `plan.md` and `tasks.md` in the folder overview describe their new content.
-  - `README.md`: the diagram, the folder overview and the section "Starting a change" describe the two reviews, the short plan and the tasks.
+  - `README.md`: the section "Stages", the folder overview and the section "Starting a change" describe the two reviews before the build, the short plan and the tasks.
   - The trial: a new `plan.md` and `tasks.md` for `test-template-build`, written with the new templates and rules in a temporary folder outside the store.
 
   Results:
-  - AC-001: Passed. Step 1 asks for one review of both documents, updates the other one when an answer changes one, and starts step 2 only when both are approved. A problem is still reproduced and its cause found first. The README's diagram shows "review 1: what and why", and "Starting a change" describes the same review.
-  - AC-002: Passed. Step 2 asks for one review of `plan.md`, `qa.md` and `tasks.md`, in which the user decides on the number and order of the tasks and can mark `[pause]`, and starts step 3 only when all are approved. The README shows "review 2: how" and describes it.
+  - AC-001: Passed. Step 1 asks for one review of both documents, updates the other one when an answer changes one, and starts step 2 only when both are approved. A problem is still reproduced and its cause found first. The README's section "Stages" says that the user reviews what the change does and why at the end of the specification, and "Starting a change" describes the same review.
+  - AC-002: Passed. Step 2 asks for one review of `plan.md`, `qa.md` and `tasks.md`, in which the user decides on the number and order of the tasks and can mark `[pause]`, and starts step 3 only when all are approved. The README's section "Stages" says that the user reviews the technical plan and decides on the number and order of the tasks, and "Starting a change" describes the same review.
   - AC-006: Passed. The plan template has "Overview", a section per repository with a summary and a sentence about the order, "Decisions" and a line for a system design, and says that files, functions, settings, tests and detailed decisions belong in the tasks. In the trial, the rewritten plan of `test-template-build` names no file, function, setting or test, its sentence about the order matches its three tasks, and all nine decisions of its old plan are in the plan (two) or in the section "Decisions" of the tasks (seven, written as ten lines).
   - AC-007: Passed. The task template shows the title line with the checks and `[pause]`, the things to build, the results, and one section "Decisions" at the end. `writing.md` has every rule of FR-004. In the trial, the new `tasks.md` of `test-template-build` has three tasks instead of seven, no task that only proves another one, and names all seven acceptance criteria. `tests/install.sh` still passes.
 
@@ -27,7 +27,7 @@
   After this task, the agent builds all tasks without asking before each one, validates and commits each task, stops only in the listed cases or after a task marked `[pause]`, and checks the whole change before the pull request.
 
   - `workflow.md`: the general rules allow the commits of step 3. Step 3 describes the build, the validation, the commit, the `[pause]` marker and the cases in which the agent stops. Step 4 describes the check of all of `qa.md`, the agent's own review and the pull request.
-  - `README.md`: the diagram and the section "Building a change" describe the build without approvals, the validation and the commit after each task.
+  - `README.md`: the sections "Stages" and "Building a change" describe the build without approvals, the validation and the commit after each task.
   - Run `tests/install.sh`, and install into a temporary repository to compare the installed files with `install/repository/`.
 
   Results:
@@ -40,6 +40,8 @@
   Fixed during the build: the opening line of `workflow.md` still said "Start a step only when the step before it is approved", which contradicts the build without approvals. It now names the three reviews and says that steps 2 and 3 start after an approval.
 
   Fixed after the review of the user and the agent: the technical decisions moved from each task into one section "Decisions" of `tasks.md`, tasks no longer name the functional requirements, and the points "Coverage" and "Plan" of step 5 match the new plan and tasks. The checks of AC-006, AC-007 and AC-009 ran again and passed.
+
+  Changed after the build, at the user's request: the README explains the workflow as five stages (specification, technical plan, build, review and sign-off), with a diagram and a section for each stage. In the README, the build stage also covers step 4, Test, of `workflow.md`. `workflow.md` keeps its six steps, as D-001 says. A style check against `writing.md` made seven sentences in `workflow.md` and the README clearer without changing the rules. The commit message of a task is now the task's title. The commits in the repository were squashed into one at the user's request. The checks of AC-001, AC-002, AC-003, AC-005 and AC-009 ran again and passed.
 
 ## Decisions
 - **T-001:** The task format is one title line, `T-001 · checks AC-001 · [pause]: <title>`, because the checks and the marker are then visible at a glance, and the user adds `[pause]` with one edit. Tasks don't name the functional requirements, because together they implement the whole specification.

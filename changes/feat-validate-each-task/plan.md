@@ -7,7 +7,7 @@
 The changes workflow gets three moments for the user: a review of what and why, a review of how, and the review of the pull request. In between, the agent builds the tasks on its own, validates and commits each task, and stops only in defined cases. The technical plan becomes a short overview, and the tasks become logical steps that hold the implementation details and name the checks that prove them.
 
 ## mordoc-changes-workflow
-The rules for the agent and the templates that the install script installs are rewritten, and the README describes the same steps for people. The six steps of the workflow keep their names and numbers, so that existing references stay right. The install script and its test don't change, because they copy and compare the files without reading them. Repositories get the new rules when they run the install script again.
+The rules for the agent and the templates that the install script installs are rewritten. The six steps in the rules keep their names and numbers, so that existing references stay right. The README explains the workflow for people as five stages, in which the build stage also covers step 4, Test. The install script and its test don't change, because they copy and compare the files without reading them. Repositories get the new rules when they run the install script again.
 
 First the reviews and the documents change, and then the build, so that the rules for the build can refer to the new task format.
 
